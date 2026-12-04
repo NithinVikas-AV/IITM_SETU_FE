@@ -1,0 +1,21 @@
+/* Demo Control's own look: a dark presenter console in amber, clearly not one of the organisations.
+   Scene list on the left, stage controls and the live feed on the right (W6, FR-92).
+   Used by: demo_app.tsx. Depends on: theme.css tokens (dark theme). */
+
+.app-demo { min-height: 100vh; --accent-ink: #111827; }
+.dc-header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding: 16px 24px; border-bottom: 1px solid var(--line); }
+.dc-header h1 { margin: 0; font-size: 22px; color: var(--accent); }
+.dc-main { display: grid; gap: 20px; padding: 20px 24px 64px; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+@media (max-width: 1000px) { .dc-main { grid-template-columns: 1fr; } }
+.dc-side { display: grid; gap: 20px; }
+
+.dc-scenes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.dc-scenes li { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; }
+.dc-scenes li.on { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+.dc-scenes p { margin: 4px 0 8px; font-size: 13.5px; color: var(--muted); }
+.dc-scene-head { display: flex; gap: 10px; align-items: baseline; }
+.dc-scene-head .mono { color: var(--accent); }
+
+.dc-stage { display: grid; gap: 12px; justify-items: start; }
+.dc-toggle { display: flex; gap: 10px; align-items: center; font-weight: 600; cursor: pointer; }
+.dc-toggle input { width: 18px; height: 18px; accent-color: var(--accent); }

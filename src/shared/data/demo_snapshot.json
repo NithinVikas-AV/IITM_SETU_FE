@@ -1,0 +1,532 @@
+{
+  "generated_at": "2026-12-06T06:00:00Z",
+  "source": "predefined",
+  "orgs": [
+    {
+      "org_id": "ORG-DA",
+      "name": "District Administration",
+      "org_type": "government",
+      "endpoint": "http://localhost:8000/orgs/da"
+    },
+    {
+      "org_id": "ORG-FR",
+      "name": "Rescue Force",
+      "org_type": "government",
+      "endpoint": "http://localhost:8000/orgs/fr"
+    },
+    {
+      "org_id": "ORG-BC",
+      "name": "Boat Co-operative",
+      "org_type": "resource_provider",
+      "endpoint": "http://localhost:8000/orgs/bc"
+    },
+    {
+      "org_id": "ORG-NGO",
+      "name": "Relief NGO",
+      "org_type": "relief_ngo",
+      "endpoint": "http://localhost:8000/orgs/ngo"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "AG-COL",
+      "org_id": "ORG-DA",
+      "role": "collector",
+      "did_label": "agent-col",
+      "status": "active"
+    },
+    {
+      "agent_id": "AG-CAMP",
+      "org_id": "ORG-DA",
+      "role": "camp_officer",
+      "did_label": "agent-camp",
+      "status": "active"
+    },
+    {
+      "agent_id": "AG-CMD",
+      "org_id": "ORG-FR",
+      "role": "commander",
+      "did_label": "agent-cmd",
+      "status": "active"
+    },
+    {
+      "agent_id": "AG-COOP",
+      "org_id": "ORG-BC",
+      "role": "co_op_secretary",
+      "did_label": "agent-coop",
+      "status": "active"
+    },
+    {
+      "agent_id": "AG-NGO",
+      "org_id": "ORG-NGO",
+      "role": "ngo_coordinator",
+      "did_label": "agent-ngo",
+      "status": "active"
+    }
+  ],
+  "requests": [
+    {
+      "request_id": "3f2b1c4e-6d21-4a3b-9f10-2c5d7e8a1b01",
+      "at": "2026-12-06T06:12:00Z",
+      "requester": "AG-CMD · ORG-FR",
+      "tool": "requisition_resource",
+      "counterparty": "ORG-BC",
+      "decision": "allow",
+      "reason": "POLICY:boat_zone_match",
+      "receipt_id": "rn-RCPT-1001",
+      "checks": [
+        {
+          "step": "G1",
+          "name": "envelope present",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G2",
+          "name": "nonce valid",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G3",
+          "name": "audience matches receiver",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G4",
+          "name": "credential fresh",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G6",
+          "name": "issuer trusted",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G9",
+          "name": "policy rules",
+          "pass": true,
+          "detail": "boat_zone_match"
+        },
+        {
+          "step": "G11",
+          "name": "resource lock",
+          "pass": true,
+          "detail": "rn-BOAT-01 held"
+        }
+      ],
+      "explanation": null
+    },
+    {
+      "request_id": "8a91d0f2-3c47-4d55-8a1e-77b2c9e4d302",
+      "at": "2026-12-06T06:31:00Z",
+      "requester": "AG-CMD · ORG-FR",
+      "tool": "requisition_resource",
+      "counterparty": "ORG-BC",
+      "decision": "deny",
+      "reason": "RESOURCE_TAKEN",
+      "explanation": "Someone else secured this resource first, so it cannot be promised twice.",
+      "receipt_id": null,
+      "checks": [
+        {
+          "step": "G1",
+          "name": "envelope present",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G2",
+          "name": "nonce valid",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G6",
+          "name": "issuer trusted",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G9",
+          "name": "policy rules",
+          "pass": true,
+          "detail": "boat_zone_match"
+        },
+        {
+          "step": "G11",
+          "name": "resource lock",
+          "pass": false,
+          "detail": "rn-BOAT-01 already held by INC-FLOOD-Z4"
+        }
+      ]
+    },
+    {
+      "request_id": "c0d4e6a8-1b23-4f67-9c45-5a6b7c8d9e03",
+      "at": "2026-12-06T06:44:00Z",
+      "requester": "AG-CMD · ORG-FR",
+      "tool": "commit_relief_supplies",
+      "counterparty": "ORG-NGO",
+      "decision": "needs_approval",
+      "reason": "POLICY:human_approval_above_inr",
+      "explanation": "The request is above the amount a named official must approve.",
+      "receipt_id": null,
+      "checks": [
+        {
+          "step": "G1",
+          "name": "envelope present",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G2",
+          "name": "nonce valid",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G6",
+          "name": "issuer trusted",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G9",
+          "name": "policy rules",
+          "pass": true,
+          "detail": "kit_cap_ok"
+        },
+        {
+          "step": "G10",
+          "name": "human approval",
+          "pass": false,
+          "detail": "650000 INR above the 500000 threshold"
+        }
+      ]
+    },
+    {
+      "request_id": "e7f8a9b0-2c34-4d56-8e78-9f0a1b2c3d04",
+      "at": "2026-12-06T07:05:00Z",
+      "requester": "AG-COOP · ORG-BC",
+      "tool": "commit_relief_supplies",
+      "counterparty": "ORG-DA",
+      "decision": "allow",
+      "reason": "POLICY:kit_cap_ok",
+      "receipt_id": "rn-RCPT-1002",
+      "checks": [
+        {
+          "step": "G1",
+          "name": "envelope present",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G2",
+          "name": "nonce valid",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G3",
+          "name": "audience matches receiver",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G6",
+          "name": "issuer trusted",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G9",
+          "name": "policy rules",
+          "pass": true,
+          "detail": "36 kits for 12 people × 3 days"
+        },
+        {
+          "step": "G11",
+          "name": "resource lock",
+          "pass": true,
+          "detail": "rn-KITS-LOT-A committed to VLC-03"
+        }
+      ],
+      "explanation": null
+    },
+    {
+      "request_id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c05",
+      "at": "2026-12-06T07:18:00Z",
+      "requester": "AG-NGO · ORG-NGO",
+      "tool": "get_camp_needs",
+      "counterparty": "ORG-DA",
+      "decision": "allow",
+      "reason": "POLICY:disclose.relief_ngo",
+      "receipt_id": null,
+      "checks": [
+        {
+          "step": "G1",
+          "name": "envelope present",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G2",
+          "name": "nonce valid",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G6",
+          "name": "issuer trusted",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G9",
+          "name": "policy rules",
+          "pass": true,
+          "detail": "counts only, no household register"
+        }
+      ],
+      "explanation": null
+    },
+    {
+      "request_id": "5f6a7b8c-9d0e-4f1a-8b2c-3d4e5f6a7b06",
+      "at": "2026-12-06T07:24:00Z",
+      "requester": "ATK-NGO · unregistered",
+      "tool": "get_camp_needs",
+      "counterparty": "ORG-DA",
+      "decision": "deny",
+      "reason": "CREDENTIAL_MISSING:ReliefPartnerAccreditation",
+      "explanation": "The request did not include the required ReliefPartnerAccreditation credential.",
+      "receipt_id": null,
+      "checks": [
+        {
+          "step": "G1",
+          "name": "envelope present",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G2",
+          "name": "nonce valid",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G6",
+          "name": "issuer trusted",
+          "pass": false,
+          "detail": "no accreditation presented"
+        }
+      ]
+    },
+    {
+      "request_id": "9b8c7d6e-5f4a-4b3c-8d2e-1f0a9b8c7d07",
+      "at": "2026-12-06T07:29:00Z",
+      "requester": "AG-COOP · ORG-BC",
+      "tool": "requisition_resource",
+      "counterparty": "ORG-DA",
+      "decision": "deny",
+      "reason": "NONCE_INVALID",
+      "explanation": "The one-time challenge in the request was unknown, already used or expired, so this could be a replayed request.",
+      "receipt_id": null,
+      "checks": [
+        {
+          "step": "G1",
+          "name": "envelope present",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "step": "G2",
+          "name": "nonce valid",
+          "pass": false,
+          "detail": "nonce already consumed (replay)"
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "apr-4d1e2f30-8a9b-4c5d-9e6f-7a8b9c0d1e01",
+      "incident_id": "INC-FLOOD-Z4",
+      "summary": "INC-FLOOD-Z4 Zone-4 max 1000000 INR",
+      "status": "pending",
+      "approver_org": "da"
+    }
+  ],
+  "receipts": [
+    {
+      "receipt_id": "rn-RCPT-1001",
+      "at": "2026-12-06T06:12:00Z",
+      "camp_id": "Zone-4",
+      "lot_id": "rn-BOAT-01",
+      "quantity": 1,
+      "terms_hash": "0x4f1c9a7d2b6e8c03a5d7f9b1c3e5a7d9f0b2c4e6a8d1f3b5c7e9a0d2f4b6c8e1",
+      "hash_status": "verified"
+    },
+    {
+      "receipt_id": "rn-RCPT-1002",
+      "at": "2026-12-06T07:05:00Z",
+      "camp_id": "VLC-03",
+      "lot_id": "rn-KITS-LOT-A",
+      "quantity": 36,
+      "terms_hash": "0x9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b",
+      "hash_status": "verified"
+    }
+  ],
+  "triangles": [
+    {
+      "credential": "T0",
+      "schema_id": "issuer-approval",
+      "issuer": "Network operator",
+      "holder": "ORG-DA · ORG-FR · ORG-BC · ORG-NGO",
+      "verifier": "every Mandate Gateway (automatic issuer-trusted check)",
+      "status": "active",
+      "note": "Registry entry, not a credential"
+    },
+    {
+      "credential": "T1",
+      "schema_id": "mb-c-star-agent-mandate-v1",
+      "issuer": "ORG-FR",
+      "holder": "AG-CMD",
+      "verifier": "ORG-BC gateway (AG-COOP)",
+      "status": "active",
+      "note": "Pause or retire from ORG-FR"
+    },
+    {
+      "credential": "T2",
+      "schema_id": "rn-c-star-incident-command-v1",
+      "issuer": "ORG-DA",
+      "holder": "AG-CMD",
+      "verifier": "ORG-BC gateway (AG-COOP)",
+      "status": "active",
+      "note": "Zone 4, 72 h, ceiling and threshold disclosable"
+    },
+    {
+      "credential": "T3",
+      "schema_id": "rn-c-star-partner-accreditation-v1",
+      "issuer": "ORG-DA",
+      "holder": "ORG-BC · ORG-NGO",
+      "verifier": "AG-CMD and AG-CAMP counter-check",
+      "status": "active",
+      "note": "Withdrawn by ORG-DA after a complaint"
+    },
+    {
+      "credential": "T4",
+      "schema_id": "rn-c-star-camp-needs-v1",
+      "issuer": "ORG-DA",
+      "holder": "AG-CAMP",
+      "verifier": "ORG-NGO gateway (AG-NGO)",
+      "status": "active",
+      "note": "Counts only; household register never leaves the camp tier"
+    },
+    {
+      "credential": "T5",
+      "schema_id": "rn-c-star-commitment-receipt-v1",
+      "issuer": "ORG-BC · ORG-NGO gateway",
+      "holder": "both parties (terms off-chain)",
+      "verifier": "Collector, auditor, co-op",
+      "status": "active",
+      "note": "Append-only; hash anchored on the ledger"
+    }
+  ],
+  "kill_switches": [
+    {
+      "subject": "AG-CMD",
+      "credential": "T1 AgentMandate (ORG-FR)",
+      "level": "pause",
+      "status": "active"
+    },
+    {
+      "subject": "AG-COOP",
+      "credential": "T1 AgentMandate (ORG-BC)",
+      "level": "pause",
+      "status": "active"
+    },
+    {
+      "subject": "AG-NGO",
+      "credential": "T3 ReliefPartnerAccreditation (ORG-NGO)",
+      "level": "withdraw",
+      "status": "active"
+    },
+    {
+      "subject": "AG-CMD",
+      "credential": "T2 IncidentCommandMandate (ORG-DA)",
+      "level": "withdraw",
+      "status": "active"
+    },
+    {
+      "subject": "ORG-NGO",
+      "credential": "T0 issuer approval",
+      "level": "expel",
+      "status": "active"
+    }
+  ],
+  "fleet": [
+    {
+      "asset_id": "rn-BOAT-01",
+      "resource_category": "boat",
+      "capacity": 25,
+      "home_zone": "Zone-4",
+      "holder": "INC-FLOOD-Z4"
+    },
+    {
+      "asset_id": "rn-BOAT-02",
+      "resource_category": "boat",
+      "capacity": 18,
+      "home_zone": "Zone-4",
+      "holder": null
+    },
+    {
+      "asset_id": "rn-BOAT-03",
+      "resource_category": "boat",
+      "capacity": 12,
+      "home_zone": "Zone-3",
+      "holder": null
+    },
+    {
+      "asset_id": "rn-JCB-01",
+      "resource_category": "earth_mover",
+      "capacity": 1,
+      "home_zone": "Zone-4",
+      "holder": null
+    },
+    {
+      "asset_id": "rn-JCB-02",
+      "resource_category": "earth_mover",
+      "capacity": 1,
+      "home_zone": "Zone-4",
+      "holder": null
+    }
+  ],
+  "stock": [
+    {
+      "asset_id": "rn-KITS-LOT-A",
+      "resource_category": "food_kit",
+      "quantity": 1164,
+      "committed_to": "VLC-03"
+    },
+    {
+      "asset_id": "rn-KITS-LOT-B",
+      "resource_category": "food_kit",
+      "quantity": 400,
+      "committed_to": null
+    }
+  ],
+  "camp_needs": [
+    {
+      "camp_id": "VLC-03",
+      "incident_id": "INC-FLOOD-Z4",
+      "headcount": 12,
+      "infants": 2,
+      "elderly": 2,
+      "medical_needs_count": 1,
+      "dietary_veg_count": 8,
+      "dietary_nonveg_count": 4
+    }
+  ]
+}

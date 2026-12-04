@@ -1,0 +1,29 @@
+/* The launcher's look: a calm landing page with the trust triangle as its hero and one card per department in that app's colours.
+   Gives judges the idea in one picture before they open any app (W6, HR-01).
+   Used by: launcher_app.tsx. Depends on: theme.css tokens. */
+
+.ln-main { max-width: 1160px; margin: 0 auto; padding: 48px 24px 72px; display: grid; gap: 24px; }
+.ln-hero { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+@media (max-width: 900px) { .ln-hero { grid-template-columns: 1fr; } }
+.ln-hero h1 { margin: 8px 0 14px; font-size: 36px; line-height: 1.15; letter-spacing: -0.5px; }
+.ln-hero p { margin: 0 0 24px; color: var(--muted); font-size: 17px; max-width: 520px; }
+.ln-hero .btn { display: inline-flex; }
+.ln-kicker { font-size: 12.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+.ln-section { margin: 24px 0 0; font-size: 18px; }
+
+.ln-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.ln-card {
+  display: grid; gap: 6px; align-content: start; padding: 20px; border-radius: 14px; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); border-top: 5px solid var(--card-accent); box-shadow: var(--shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ln-card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: 0 10px 28px rgba(16, 24, 40, 0.12); }
+.ln-card.dark { background: #121821; color: #eef2f6; border-color: #273243; }
+.ln-card.dark .ln-org, .ln-card.dark .ln-tagline { color: #a3b0c0; }
+.ln-mark {
+  width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 6px;
+  background: var(--card-accent); color: #fff; font-weight: 800;
+}
+.ln-card strong { font-size: 17px; }
+.ln-org { font-size: 13px; color: var(--muted); }
+.ln-tagline { font-size: 14px; }

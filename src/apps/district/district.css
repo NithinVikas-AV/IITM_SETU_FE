@@ -1,0 +1,51 @@
+/* Collectorate Command's own look: a formal government office in navy and gold with serif headings.
+   Calm, document-like, one decision area on top (W6, NFR-06).
+   Used by: district_app.tsx. Depends on: theme.css tokens. */
+
+.app-district {
+  --font-head: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --gold: #c9a227;
+  --bg: #f4f2ec;
+  --radius: 6px;
+  min-height: 100vh;
+}
+
+.da-header { background: #14325e; color: #fff; border-bottom: 4px solid var(--gold); }
+.da-header-inner { max-width: 1080px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; gap: 16px; }
+.da-header h1 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: 0.2px; }
+.da-office { font-size: 12.5px; letter-spacing: 0.8px; text-transform: uppercase; color: #d8e1ef; }
+.da-seal {
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+  border: 2px solid var(--gold); color: var(--gold); font: 700 17px var(--font-head); background: #0f2747;
+}
+.da-header .chip { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.25); color: #e5ecf6; }
+
+.da-main { max-width: 1080px; margin: 0 auto; padding: 28px 24px 64px; display: grid; gap: 28px; }
+
+/* Decision area */
+.decision-area { display: grid; gap: 14px; }
+.decision-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.decision-head h2 { margin: 0; font-size: 22px; display: flex; align-items: center; gap: 10px; flex: 1; }
+.pending-count {
+  font: 700 14px var(--font-body); background: var(--warn); color: #fff; border-radius: 999px; padding: 2px 10px;
+}
+.signer { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.signer .field { width: 170px; padding: 5px 8px; }
+.all-clear {
+  margin: 0; padding: 18px 20px; border-radius: var(--radius); background: var(--panel);
+  border: 1px solid var(--line); color: var(--ok); font-weight: 600;
+}
+.approval-card {
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding: 22px 24px; background: var(--panel);
+  border: 1px solid var(--line); border-left: 6px solid var(--warn); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.approval-body { flex: 1; min-width: 260px; display: grid; gap: 6px; }
+.approval-kind { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--warn); }
+.approval-card h3 { margin: 0; font-size: 22px; }
+.approval-card p { margin: 0; color: var(--muted); }
+.decision-buttons { display: grid; gap: 6px; justify-items: end; }
+
+/* Tabs and their content */
+.app-district .tab-content { padding-top: 18px; }
+.app-district .feed-row, .app-district .credential-card { border-radius: var(--radius); }
+.app-district table { background: var(--panel); border: 1px solid var(--line); }

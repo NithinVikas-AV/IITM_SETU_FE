@@ -1,0 +1,46 @@
+/* BoatPool's own look: a friendly co-operative app in sea teal, rounded and large, easy on a phone or a jetty-side laptop.
+   Big tiles and plain sentences for a non-technical secretary (W6, NFR-06).
+   Used by: boatcoop_app.tsx, boat_grid.tsx. Depends on: theme.css tokens. */
+
+.app-boatcoop {
+  --font-head: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
+  --font-body: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
+  --bg: #eef7f7;
+  --radius: 18px;
+  min-height: 100vh;
+  font-size: 16px;
+}
+
+.bp-header { background: linear-gradient(135deg, #0b8a8f, #0f6b8a); color: #fff; border-radius: 0 0 28px 28px; }
+.bp-header-inner { max-width: 1160px; margin: 0 auto; padding: 22px 24px 26px; display: flex; align-items: center; gap: 16px; }
+.bp-header h1 { margin: 0; font-size: 30px; font-weight: 800; }
+.bp-header-inner span { color: #d6f3f2; }
+.bp-mark { width: 54px; height: 54px; border-radius: 16px; background: rgba(255, 255, 255, 0.18); display: grid; place-items: center; font-size: 28px; }
+.bp-header .chip { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+
+.bp-main { max-width: 1160px; margin: 0 auto; padding: 24px 24px 64px; display: grid; gap: 24px; }
+
+/* Fleet tiles */
+.bp-groups { display: grid; gap: 18px; }
+.bp-group h2 { margin: 0 0 10px; font-size: 20px; display: flex; gap: 12px; align-items: baseline; }
+.bp-group h2 .muted { font-size: 15px; font-weight: 500; }
+.bp-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.bp-tile {
+  display: grid; gap: 4px; justify-items: start; padding: 18px; border-radius: var(--radius); background: var(--panel);
+  border: 2px solid transparent; box-shadow: var(--shadow); transition: transform 0.15s ease;
+}
+.bp-tile.free { border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.bp-tile.out { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); border-color: var(--accent); }
+.bp-icon { font-size: 30px; line-height: 1; }
+.bp-name { font-size: 19px; }
+.bp-meta { color: var(--muted); font-size: 14px; }
+.bp-state { font-weight: 700; font-size: 14px; }
+.bp-tile.free .bp-state { color: var(--ok); }
+.bp-tile.out .bp-state { color: var(--accent); }
+
+.bp-columns { display: grid; gap: 20px; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+@media (max-width: 900px) { .bp-columns { grid-template-columns: 1fr; } }
+.bp-stack { display: grid; gap: 20px; }
+.app-boatcoop .panel > h2 { font-size: 18px; }
+.app-boatcoop .feed-row, .app-boatcoop .receipt-row, .app-boatcoop .switch-row { border-radius: 14px; }
+.bp-standing { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }

@@ -1,0 +1,62 @@
+/* Audit Trail's own look: a precise ledger on white paper with a violet rule, dense tables and monospace figures.
+   Built for reading evidence: table on the left, the full record of the selected row on the right (W6, AC-12).
+   Used by: auditor_app.tsx, audit_timeline.tsx, request_drawer.tsx. Depends on: theme.css tokens. */
+
+.app-auditor {
+  --bg: #ffffff;
+  --panel-2: #f7f7fb;
+  --radius: 4px;
+  min-height: 100vh;
+}
+
+.au-header {
+  display: flex; align-items: center; gap: 28px; flex-wrap: wrap; padding: 18px 28px;
+  border-bottom: 3px double var(--accent);
+}
+.au-header h1 { margin: 0; font-size: 24px; letter-spacing: -0.2px; }
+.au-kicker { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.au-ledger { display: flex; gap: 26px; margin: 0 auto 0 0; }
+.au-ledger div { display: grid; }
+.au-ledger dt { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+.au-ledger dd { margin: 0; font: 600 22px var(--font-mono); }
+
+.au-main { padding: 8px 28px 64px; }
+.app-auditor .tab-content { padding-top: 16px; }
+
+/* Timeline */
+.au-filters { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.au-segment { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.au-segment button { border: none; background: var(--panel); padding: 7px 14px; color: var(--muted); font-weight: 600; }
+.au-segment button + button { border-left: 1px solid var(--line); }
+.au-segment button.on { background: var(--accent); color: #fff; }
+.au-split { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(320px, 420px); align-items: start; }
+@media (max-width: 1100px) { .au-split { grid-template-columns: 1fr; } }
+.au-table { border: 1px solid var(--line); }
+.au-table thead th { background: var(--panel-2); text-transform: uppercase; letter-spacing: 0.6px; font-size: 11px; }
+.au-table tbody tr { cursor: pointer; }
+.au-table tbody tr:hover { background: var(--panel-2); }
+.au-table tbody tr.selected { background: color-mix(in srgb, var(--accent) 9%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+.au-table .questions { flex-wrap: nowrap; }
+.au-table tbody tr.arrived { animation: arrive 3s ease-out 1; }
+
+/* Drawer */
+.au-drawer { position: sticky; top: 16px; border: 1px solid var(--line); border-top: 4px solid var(--accent); padding: 16px; display: grid; gap: 12px; background: var(--panel); }
+.au-drawer-head { display: grid; gap: 4px; justify-items: start; }
+.au-drawer-head p { margin: 4px 0 0; }
+.au-block { border-top: 1px solid var(--line); padding-top: 10px; }
+.au-block h4 { margin: 0 0 6px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.au-block.q-pass h4 { color: var(--ok); }
+.au-block.q-fail h4 { color: var(--bad); }
+.au-block.q-wait h4 { color: var(--warn); }
+.au-block.q-idle h4 { color: var(--muted); }
+
+/* Triangles */
+.au-triangles { display: grid; gap: 24px; grid-template-columns: 260px minmax(0, 1fr); align-items: start; }
+@media (max-width: 900px) { .au-triangles { grid-template-columns: 1fr; } }
+.au-picker { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.au-picker button {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left;
+  border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 9px 12px; font-weight: 600; color: var(--ink);
+}
+.au-picker button.on { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.au-triangle-view { display: grid; gap: 16px; max-width: 640px; }

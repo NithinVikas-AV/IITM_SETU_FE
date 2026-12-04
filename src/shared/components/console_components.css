@@ -1,0 +1,130 @@
+/* Styles for the shared trust components: request feed, four questions, credentials, triangle, switches, receipts, toasts, scene bar.
+   Built on theme.css tokens so each department's accent, fonts and dark/light theme carry through (W6, NFR-06).
+   Used by: main.tsx. Depends on: brand/theme.css. */
+
+/* Request feed */
+.feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.feed-row {
+  border: 1px solid var(--line); border-left: 4px solid var(--idle); border-radius: 10px; background: var(--panel);
+}
+.feed-row.allow { border-left-color: var(--ok); }
+.feed-row.deny { border-left-color: var(--bad); }
+.feed-row.needs_approval { border-left-color: var(--warn); }
+.feed-row.arrived { animation: arrive 3s ease-out 1; }
+@keyframes arrive {
+  0%, 30% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.feed-summary {
+  width: 100%; display: grid; align-items: center; gap: 8px 14px; text-align: left; color: var(--ink);
+  grid-template-columns: 48px minmax(0, 1fr) auto; grid-template-areas: "time main badge" ". questions questions";
+  padding: 12px 14px 10px; background: transparent; border: none; border-radius: 10px;
+}
+button.feed-summary:hover { background: color-mix(in srgb, var(--panel-2) 70%, transparent); }
+.feed-time { grid-area: time; }
+.feed-main { grid-area: main; min-width: 0; display: grid; }
+.feed-summary > .badge { grid-area: badge; }
+.feed-questions { grid-area: questions; }
+.feed-tool { font-size: 13px; }
+.unknown-party { color: var(--bad); }
+.feed-why { margin: 0 14px 12px 76px; font-size: 14px; }
+.feed-row.deny .feed-why::before { content: "Why blocked: "; color: var(--bad); font-weight: 700; }
+.feed-row.needs_approval .feed-why::before { content: "Waiting: "; color: var(--warn); font-weight: 700; }
+.feed-detail { padding: 10px 14px 12px 76px; border-top: 1px dashed var(--line); display: grid; gap: 8px; }
+@media (max-width: 760px) {
+  .feed-summary { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "main badge" "questions questions"; }
+  .feed-time { display: none; }
+  .feed-why, .feed-detail { margin-left: 14px; padding-left: 14px; }
+}
+
+/* Four trust questions */
+.questions { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.question {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600;
+  padding: 3px 9px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); background: var(--panel-2);
+}
+.question.pass { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, transparent); background: color-mix(in srgb, var(--ok) 8%, transparent); }
+.question.fail { color: #fff; background: var(--bad); border-color: var(--bad); }
+.question.wait { color: var(--warn); border-color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, transparent); }
+.question.idle { opacity: 0.7; }
+.check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 13px; }
+.check-list li { display: flex; gap: 8px; align-items: baseline; }
+.check-list li.pass > span:first-child { color: var(--ok); }
+.check-list li.fail > span:first-child { color: var(--bad); font-weight: 700; }
+
+/* Credentials */
+.credential-list { display: grid; gap: 12px; }
+.credential-card {
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--panel); display: grid; gap: 10px;
+}
+.credential-card.paused { border-color: var(--warn); }
+.credential-card.revoked { border-color: var(--bad); opacity: 0.85; }
+.credential-head { display: flex; align-items: flex-start; gap: 10px; }
+.credential-note { margin: 0; }
+.tri-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13.5px; }
+.tri-flow > div { display: grid; padding: 6px 10px; border-radius: 8px; background: var(--panel-2); min-width: 0; }
+.tri-flow-role { font-size: 10.5px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: var(--accent); }
+.tri-flow-arrow { color: var(--muted); font-size: 12px; }
+
+/* Triangle picture */
+.tri-figure { margin: 0; display: grid; gap: 6px; justify-items: center; }
+.tri-figure svg { width: 100%; max-width: 460px; height: auto; overflow: visible; }
+.tri-edge { fill: color-mix(in srgb, var(--accent) 6%, transparent); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.tri-dot { fill: var(--accent); stroke: var(--panel); stroke-width: 3; }
+.tri-role { font: 700 11px var(--font-body); letter-spacing: 1px; fill: var(--accent); }
+.tri-who { font: 600 13px var(--font-body); fill: var(--ink); }
+.tri-verb { font: 500 12px var(--font-body); fill: var(--muted); }
+.tri-registry { fill: var(--panel); stroke: var(--line); }
+.tri-registry-text { font: 600 12px var(--font-body); fill: var(--ink); }
+
+/* Switches */
+.switch-list { display: grid; gap: 8px; }
+.switch-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--panel); flex-wrap: wrap;
+}
+.switch-row.paused { border-color: var(--warn); }
+.switch-row.revoked { border-color: var(--bad); }
+.switch-control { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Receipts */
+.receipt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.receipt-row {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; align-items: center;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel);
+}
+.receipt-what { min-width: 0; }
+.receipt-what .ids { display: block; }
+
+/* Toasts */
+.toasts { position: fixed; right: 20px; bottom: 88px; display: grid; gap: 8px; z-index: 30; pointer-events: none; }
+.toast {
+  display: grid; gap: 2px; min-width: 260px; padding: 12px 16px; border-radius: 10px;
+  background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--accent); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  animation: toast-life 7s ease forwards;
+}
+.toast.allow { border-left-color: var(--ok); }
+.toast.deny { border-left-color: var(--bad); }
+.toast.needs_approval { border-left-color: var(--warn); }
+@keyframes toast-life {
+  0% { opacity: 0; transform: translateY(12px); }
+  6%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* Demo scene bar */
+.scene-bar {
+  position: sticky; bottom: 0; z-index: 20; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 10px 20px; background: #111827; color: #f9fafb; border-top: 3px solid #d97706;
+}
+.scene-bar.watch-here { border-top-color: #22c55e; }
+.scene-step { background: #d97706; color: #111827; border-radius: 6px; padding: 3px 8px; font-weight: 700; }
+.scene-text { display: grid; flex: 1; min-width: 240px; font-size: 13.5px; }
+.scene-text span { color: #cbd5e1; }
+.scene-watch { font-size: 13px; color: #fde68a; }
+.scene-bar.watch-here .scene-watch { color: #86efac; font-weight: 700; }
+.scene-bar .btn { background: #1f2937; color: #f9fafb; border-color: #374151; }
+.scene-bar .btn.primary { background: #d97706; border-color: #d97706; color: #111827; }
+@media (prefers-reduced-motion: reduce) {
+  .feed-row.arrived, .toast { animation-duration: 0.01s; }
+}

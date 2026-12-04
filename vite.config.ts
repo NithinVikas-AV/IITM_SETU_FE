@@ -1,0 +1,29 @@
+/* Vite build and servers for the RahatNet org apps.
+   One page per organisation app (<app>/index.html), built to dist/; the dev and preview servers forward /rahatnet to the backend (W6).
+   Used by: npm run dev / build / preview. Depends on: index.html, <app>/index.html, src/main.tsx, BACKEND_URL. */
+import { resolve } from "node:path";
+import { defineConfig } from "vitest/config";
+import react from "@vitejs/plugin-react";
+
+const ROOT = import.meta.dirname;
+const APP_PAGES = ["district", "rescue", "boatcoop", "ngo", "auditor", "demo"];
+// The RahatNet backend (uvicorn rahatnet.node_server:app); override with BACKEND_URL=http://host:port.
+const BACKEND = process.env.BACKEND_URL ?? "http://localhost:8000";
+// The apps call the API on their own origin; these servers forward it, so the backend needs no CORS.
+const API_PROXY = { "/rahatnet": { target: BACKEND, changeOrigin: true } };
+
+export default defineConfig({
+  base: "/",
+  plugins: [react()],
+  server: { port: 5173, proxy: API_PROXY },
+  preview: { port: 4173, proxy: API_PROXY },
+  build: {
+    rollupOptions: {
+      input: Object.fromEntries([
+        ["launcher", resolve(ROOT, "index.html")],
+        ...APP_PAGES.map((page) => [page, resolve(ROOT, page, "index.html")])
+      ])
+    }
+  },
+  test: { include: ["src/**/*.test.ts"] }
+});
