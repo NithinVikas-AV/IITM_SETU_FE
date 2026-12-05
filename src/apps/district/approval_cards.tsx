@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { useAction } from "../../shared/components/use_action";
 import { decideApproval } from "../../shared/data/console_api";
-import type { ApprovalEntry } from "../../shared/data/console_types";
+import type { ApprovalEntry, ApprovalKind } from "../../shared/data/console_types";
 import { termRows } from "../../shared/data/mandate_rules";
 import { decideDraft, useMandateBook } from "../../shared/data/mandate_store";
 import type { IncidentCommandTerms, MandateDraft } from "../../shared/data/mandate_types";
@@ -12,9 +12,9 @@ import { humanizeSummary, incidentLabel } from "../../shared/data/plain_language
 import { DEFAULT_SIGNER, MandateEditor } from "./mandate_editor";
 
 /** Approve / reject for an approval with no draft terms yet (live backend); offline the buttons explain why they are off. */
-function LiveDecisionButtons({ approvalId, live }: { approvalId: string; live: boolean }) {
+function LiveDecisionButtons({ approvalId, kind, live }: { approvalId: string; kind: ApprovalKind | undefined; live: boolean }) {
   const { busy, error, run } = useAction();
-  const decide = (approve: boolean) => run(() => decideApproval(approvalId, approve));
+  const decide = (approve: boolean) => run(() => decideApproval(approvalId, approve, kind));
   return (
     <div className="decision-buttons">
       <div className="row">
@@ -72,7 +72,7 @@ function ApprovalCard({ entry, draft, live }: { entry: ApprovalEntry; draft: Man
         {draft ? <><span className="muted small">Drafted by {draft.drafted_by}</span><DraftTerms terms={draft.terms} /></> : <p className="approval-request">{request}</p>}
         <span className="ids">{entry.approval_id}</span>
       </div>
-      {draft ? <DraftButtons draft={draft} onReview={() => setEditing(true)} /> : <LiveDecisionButtons approvalId={entry.approval_id} live={live} />}
+      {draft ? <DraftButtons draft={draft} onReview={() => setEditing(true)} /> : <LiveDecisionButtons approvalId={entry.approval_id} kind={entry.kind} live={live} />}
     </article>
   );
 }

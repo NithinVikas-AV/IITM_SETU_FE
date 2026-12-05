@@ -23,7 +23,7 @@ export async function revokeDistrictAuthority(switches: KillSwitchEntry[]): Prom
 export function StopButton({ stopped, live, onOpen }: { stopped: boolean; live: boolean; onOpen: () => void }) {
   return (
     <>
-      <Pill tone={live ? "ok" : "idle"} label={live ? "Live" : "Demo data"} />
+      <Pill tone={live ? "ok" : "idle"} label={live ? "Live" : "Offline"} />
       {stopped
         ? <Button kind="solid-danger" icon="power" disabled>Authority stopped</Button>
         : <Button kind="danger" icon="power" onClick={onOpen}>Stop all authority</Button>}

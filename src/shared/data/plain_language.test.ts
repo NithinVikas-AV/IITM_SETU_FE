@@ -9,7 +9,7 @@ import {
 describe("partyLabel", () => {
   it("prefers the agent over its organisation", () => {
     const label = partyLabel("AG-CMD · ORG-FR");
-    expect(label.name).toBe("Rescue Force");
+    expect(label.name).toBe("Tamil Nadu Fire and Rescue Services, Chennai");
     expect(label.role).toBe("Incident Commander's agent");
     expect(label.unknown).toBe(false);
   });
@@ -33,7 +33,7 @@ describe("labels", () => {
     expect(incidentLabel("INC-FLOOD-Z4")).toBe("Flood · Zone 4");
     expect(incidentLabel("Zone-4")).toBe("Zone 4");
     expect(incidentLabel("VLC-03")).toBe("Camp VLC-03");
-    expect(humanizeIds("ORG-BC gateway (AG-COOP)")).toBe("Boat Co-operative gateway (Co-op agent)");
+    expect(humanizeIds("ORG-BC gateway (AG-COOP)")).toBe("Marina Fishermen Boat Co-operative gateway (Co-op agent)");
   });
 
   it("reads a backend summary aloud", () => {

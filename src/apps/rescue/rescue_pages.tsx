@@ -13,7 +13,7 @@ import { SosTable, type SosTableProps } from "./sos_table";
 /** The SOS page: the full queue with the same actions as the board. */
 export function SosPage(props: Omit<SosTableProps, "rows">) {
   return (
-    <Card title="Open SOS" aside={<span className="os-muted small">{SOS_QUEUE.length} of {BOARD_STATS.openSos} shown in this demo</span>}>
+    <Card title="Open SOS" aside={<span className="os-muted small">{SOS_QUEUE.length} of {BOARD_STATS.openSos} shown</span>}>
       <SosTable rows={SOS_QUEUE} {...props} />
     </Card>
   );

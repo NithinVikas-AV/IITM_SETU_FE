@@ -1,11 +1,22 @@
 /* HTTP calls from the org apps to the RahatNet console API.
    Reads one snapshot and posts the console actions: raise alert, approval decision, kill switch (FR-81, FR-83).
    Used by: console_stream.ts, district and demo apps. Depends on: console_types.ts. */
-import type { ConsoleSnapshot, CredentialState, KillSwitchEntry } from "./console_types";
+import type { ApprovalKind, ConsoleSnapshot, CredentialState, KillSwitchEntry } from "./console_types";
 
 export const CONSOLE_API = "/rahatnet/v1/console";
 export const STREAM_URL = `${CONSOLE_API}/stream`;
 const ALERTS_URL = "/rahatnet/v1/alerts";
+// With the backend in open-access mode (CONSOLE_OPEN_ACCESS=true) each app names its desk instead of logging in.
+const DESK_HEADER = "X-Console-Desk";
+const DESK_BY_APP: Record<string, string> = {
+  district: "collector", camp: "collector", demo: "collector", rescue: "commander",
+  boatcoop: "coop_secretary", ngo: "ngo_coordinator", auditor: "auditor"
+};
+
+/** Request headers carrying this app's desk. */
+function deskHeaders(extra: Record<string, string>): Record<string, string> {
+  return { ...extra, [DESK_HEADER]: DESK_BY_APP[document.body.dataset.app ?? ""] ?? "collector" };
+}
 
 /** Error raised when the backend refuses an action; carries the status and body for display. */
 export class ActionRefusedError extends Error {
@@ -19,7 +30,7 @@ export class ActionRefusedError extends Error {
 async function postJson<T>(url: string, body: unknown): Promise<T> {
   const response = await fetch(url, {
     method: "POST",
-    headers: { "content-type": "application/json", accept: "application/json" },
+    headers: deskHeaders({ "content-type": "application/json", accept: "application/json" }),
     body: JSON.stringify(body)
   });
   if (!response.ok) throw new ActionRefusedError(response.status, await response.text());
@@ -28,14 +39,15 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
 
 /** Read the current snapshot once; throws when the backend is unreachable. */
 export async function fetchSnapshot(): Promise<ConsoleSnapshot> {
-  const response = await fetch(`${CONSOLE_API}/snapshot`, { headers: { accept: "application/json" } });
+  const response = await fetch(`${CONSOLE_API}/snapshot`, { headers: deskHeaders({ accept: "application/json" }) });
   if (!response.ok) throw new ActionRefusedError(response.status, await response.text());
   return (await response.json()) as ConsoleSnapshot;
 }
 
 /** Record an approve / reject on one queued approval (FR-83, G10). */
-export function decideApproval(approvalId: string, approve: boolean): Promise<unknown> {
-  return postJson(`${CONSOLE_API}/approvals/${encodeURIComponent(approvalId)}/decision`, { approve });
+export function decideApproval(approvalId: string, approve: boolean, kind: ApprovalKind = "incident"): Promise<unknown> {
+  const route = kind === "gateway" ? "gateway-approvals" : "approvals";
+  return postJson(`${CONSOLE_API}/${route}/${encodeURIComponent(approvalId)}/decision`, { approve });
 }
 
 /** Move one ledger credential to a new state from its kill switch; rows without a credential id cannot be switched here (FR-81). */

@@ -1,18 +1,50 @@
 {
   "parties": {
-    "ORG-DA": { "name": "District Administration", "role": "Collector's office" },
-    "AG-COL": { "name": "District Administration", "role": "Collector's agent" },
-    "AG-CAMP": { "name": "District Administration", "role": "Relief camp agent" },
-    "ORG-FR": { "name": "Rescue Force", "role": "Fire & Rescue" },
-    "AG-CMD": { "name": "Rescue Force", "role": "Incident Commander's agent" },
-    "AG-SUB": { "name": "Rescue Force", "role": "Recon sub-agent" },
-    "ORG-BC": { "name": "Boat Co-operative", "role": "Fishermen's co-op" },
-    "AG-COOP": { "name": "Boat Co-operative", "role": "Co-op agent" },
-    "ORG-NGO": { "name": "Relief NGO", "role": "Relief partner" },
-    "AG-NGO": { "name": "Relief NGO", "role": "NGO agent" }
+    "ORG-DA": {
+      "name": "Chennai District Collectorate",
+      "role": "Collector's office"
+    },
+    "AG-COL": {
+      "name": "Chennai District Collectorate",
+      "role": "Collector's agent"
+    },
+    "AG-CAMP": {
+      "name": "Chennai District Collectorate",
+      "role": "Relief camp agent"
+    },
+    "ORG-FR": {
+      "name": "Tamil Nadu Fire and Rescue Services, Chennai",
+      "role": "Fire & Rescue"
+    },
+    "AG-CMD": {
+      "name": "Tamil Nadu Fire and Rescue Services, Chennai",
+      "role": "Incident Commander's agent"
+    },
+    "AG-SUB": {
+      "name": "Tamil Nadu Fire and Rescue Services, Chennai",
+      "role": "Recon sub-agent"
+    },
+    "ORG-BC": {
+      "name": "Marina Fishermen Boat Co-operative",
+      "role": "Fishermen's co-op"
+    },
+    "AG-COOP": {
+      "name": "Marina Fishermen Boat Co-operative",
+      "role": "Co-op agent"
+    },
+    "ORG-NGO": {
+      "name": "Chennai Flood Relief Trust",
+      "role": "Relief partner"
+    },
+    "AG-NGO": {
+      "name": "Chennai Flood Relief Trust",
+      "role": "NGO agent"
+    }
   },
   "unknown_party": {
-    "prefixes": ["ATK-"],
+    "prefixes": [
+      "ATK-"
+    ],
     "name": "Unknown sender",
     "role": "Not registered with any organisation"
   },
@@ -24,17 +56,53 @@
     "approve_request": "Approve a request"
   },
   "credentials": {
-    "T0": { "name": "Network membership", "about": "The operator admitted this organisation as a trusted issuer" },
-    "T1": { "name": "Agent mandate", "about": "What an agent may do for its own organisation" },
-    "T2": { "name": "Incident command mandate", "about": "The Collector's authority for the commander: zone, limit, 72 h" },
-    "T3": { "name": "Partner accreditation", "about": "The district vouches for a partner and what it may supply" },
-    "T4": { "name": "Camp needs attestation", "about": "Headcounts and needs of a camp, never names" },
-    "T5": { "name": "Commitment receipt", "about": "Proof of who promised what, anchored as a hash" },
-    "T6": { "name": "Affected household", "about": "Entitlement of one registered household" }
+    "T0": {
+      "name": "Network membership",
+      "about": "The operator admitted this organisation as a trusted issuer"
+    },
+    "T1": {
+      "name": "Agent mandate",
+      "about": "What an agent may do for its own organisation"
+    },
+    "T2": {
+      "name": "Incident command mandate",
+      "about": "The Collector's authority for the commander: zone, limit, 72 h"
+    },
+    "T3": {
+      "name": "Partner accreditation",
+      "about": "The district vouches for a partner and what it may supply"
+    },
+    "T4": {
+      "name": "Camp needs attestation",
+      "about": "Headcounts and needs of a camp, never names"
+    },
+    "T5": {
+      "name": "Commitment receipt",
+      "about": "Proof of who promised what, anchored as a hash"
+    },
+    "T6": {
+      "name": "Affected household",
+      "about": "Entitlement of one registered household"
+    }
   },
-  "switch_controller": { "T0": "operator", "T1": "holder_org", "T2": "ORG-DA", "T3": "ORG-DA", "T4": "ORG-DA" },
-  "switch_actions": { "pause": "Pause", "retire": "Retire", "withdraw": "Withdraw", "expel": "Expel" },
-  "assets": { "rn-BOAT-": "Boat ", "rn-JCB-": "Earth-mover ", "rn-KITS-LOT-": "Kit lot " },
+  "switch_controller": {
+    "T0": "operator",
+    "T1": "holder_org",
+    "T2": "ORG-DA",
+    "T3": "ORG-DA",
+    "T4": "ORG-DA"
+  },
+  "switch_actions": {
+    "pause": "Pause",
+    "retire": "Retire",
+    "withdraw": "Withdraw",
+    "expel": "Expel"
+  },
+  "assets": {
+    "rn-BOAT-": "Boat ",
+    "rn-JCB-": "Earth-mover ",
+    "rn-KITS-LOT-": "Kit lot "
+  },
   "resource_categories": {
     "boat": "Boats",
     "earth_mover": "Earth-movers",
@@ -65,5 +133,11 @@
     "APPROVAL_TIMEOUT": "Nobody approved this request in time.",
     "VERIFIER_UNAVAILABLE": "SETHU could not be reached, so nothing was committed.",
     "POLICY": "The receiving organisation's rules do not allow this request."
+  },
+  "camps": {
+    "VLC-03": "Velachery",
+    "PLK-01": "Pallikaranai",
+    "MDP-02": "Madipakkam",
+    "KTP-04": "Kotturpuram"
   }
 }

@@ -2,6 +2,7 @@
    Used where an org may see every camp's totals (UC-03, BR-08, DR-13, AC-05).
    Used by: district app. Depends on: console_types.ts, panel.tsx. */
 import type { CampNeedsCounts } from "../data/console_types";
+import { campPlace } from "../data/plain_language";
 import { Empty } from "./panel";
 
 /** Column order and plain headings for the counts a camp attestation carries (SRS §6.4). */
@@ -25,7 +26,7 @@ export function CampNeedsTable({ camps }: { camps: CampNeedsCounts[] }) {
       <tbody>
         {camps.map((camp) => (
           <tr key={camp.camp_id}>
-            <td><strong>Camp {camp.camp_id}</strong></td>
+            <td><strong>Camp {camp.camp_id}</strong> <span className="muted">{campPlace(camp.camp_id)}</span></td>
             {NEED_COLUMNS.map(([key]) => <td key={key} className="num">{camp[key]}</td>)}
           </tr>
         ))}

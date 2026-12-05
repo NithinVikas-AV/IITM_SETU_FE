@@ -7,6 +7,8 @@ export type CredentialState = "active" | "paused" | "revoked";
 export type KillSwitchLevel = "pause" | "retire" | "withdraw" | "expel";
 export type HashStatus = "verified" | "mismatch" | "pending_gateway";
 export type ApprovalStatus = "pending" | "approved" | "rejected";
+/** An incident mandate draft, or a request parked at a gateway for a human (G10). */
+export type ApprovalKind = "incident" | "gateway";
 
 export interface ConsoleOrg { org_id: string; name: string; org_type: string; endpoint: string }
 
@@ -39,6 +41,7 @@ export interface ApprovalEntry {
   summary: string;
   status: ApprovalStatus;
   approver_org: string;
+  kind?: ApprovalKind;
 }
 
 export interface ReceiptEntry {

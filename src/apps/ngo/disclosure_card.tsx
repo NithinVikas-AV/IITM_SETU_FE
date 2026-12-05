@@ -3,6 +3,7 @@
    Used by: ngo_app.tsx. Depends on: console_types.ts, asset_tables.tsx (NEED_COLUMNS). */
 import { NEED_COLUMNS } from "../../shared/components/asset_tables";
 import type { CampNeedsCounts } from "../../shared/data/console_types";
+import { campPlace } from "../../shared/data/plain_language";
 
 // The disclosable fields of CampNeedsAttestation v1 (SRS §6.4) plus the register itself, which is never in the credential.
 const KEPT_BY_CAMP = ["Household register", "Names and addresses", "Camp officer's contact"];
@@ -12,8 +13,8 @@ function CampDisclosure({ camp }: { camp: CampNeedsCounts }) {
   return (
     <article className="rd-disclosure">
       <header>
-        <h3>Camp {camp.camp_id}</h3>
-        <span className="muted small">Attested by the District Administration · presented by the camp's agent</span>
+        <h3>Camp {camp.camp_id} {campPlace(camp.camp_id) && `· ${campPlace(camp.camp_id)}`}</h3>
+        <span className="muted small">Attested by the Chennai District Collectorate · presented by the camp's agent</span>
       </header>
       <div className="rd-columns">
         <div className="rd-shared">

@@ -11,7 +11,7 @@ import { DECISION_ICON, DECISION_WORD, partyLabel, toolLabel } from "../data/pla
 const CONNECTION_LABEL: Record<Connection, string> = {
   connecting: "Connecting…",
   live: "Live",
-  offline: "Offline · sample data"
+  offline: "Offline"
 };
 // Only the latest few; older toasts have already faded out.
 const MAX_TOASTS = 3;

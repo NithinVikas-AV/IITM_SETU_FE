@@ -106,7 +106,6 @@ function SignPanel({ mode, base, draft, onSign, onCancel }: { mode: EditorMode; 
         </button>
       </div>
       {error && <span className="error-text">{error}</span>}
-      <span className="muted small">Sample data: saved in this browser tab only until the backend is connected.</span>
     </aside>
   );
 }

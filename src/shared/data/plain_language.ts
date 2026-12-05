@@ -23,6 +23,7 @@ const HAZARDS: Record<string, string> = labels.hazards;
 const REASONS: Record<string, string> = labels.reasons;
 const CATEGORIES: Record<string, string> = labels.resource_categories;
 const SWITCH_ACTIONS: Record<string, string> = labels.switch_actions;
+const CAMPS: Record<string, string> = labels.camps;
 
 /** Split a display string such as "AG-CMD · ORG-FR" into its id-like tokens. */
 export function idTokens(text: string): string[] {
@@ -85,6 +86,11 @@ export function assetLabel(assetId: string): string {
 /** Plain resource category: "earth_mover" → "Earth-movers". */
 export function categoryLabel(category: string): string {
   return CATEGORIES[category] ?? sentenceCase(category.replaceAll("_", " "));
+}
+
+/** Place name of a relief camp ("Velachery" for VLC-03), or an empty string when unknown. */
+export function campPlace(campId: string): string {
+  return CAMPS[campId] ?? "";
 }
 
 /** Readable incident: "INC-FLOOD-Z4" → "Flood · Zone 4"; anything else is returned unchanged. */
