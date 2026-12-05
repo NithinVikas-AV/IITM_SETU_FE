@@ -2,7 +2,7 @@
    Each department is its own product with its own theme and accent; a new org app is a new entry (W6, FR-80).
    Used by: main.tsx, app_shell.tsx, party_filters.ts, launcher app. Depends on: nothing. */
 
-export type AppKey = "district" | "camp" | "rescue" | "boatcoop" | "ngo" | "auditor" | "demo";
+export type AppKey = "district" | "camp" | "rescue" | "boatcoop" | "ngo" | "auditor";
 
 export interface AppBrand {
   key: AppKey;
@@ -50,15 +50,10 @@ export const APP_BRANDS: Record<AppKey, AppBrand> = {
     key: "auditor", product: "Audit Trail", orgName: "Independent Auditor", orgId: "AUDIT",
     operator: "Auditor", tagline: "Every request, every check, every receipt, provable",
     accent: "#6941c6", theme: "light", parties: null, tools: []
-  },
-  demo: {
-    key: "demo", product: "Demo Control", orgName: "Scenario operator", orgId: "DEMO",
-    operator: "Demo operator", tagline: "Play the flood scenes in order and watch each org app react",
-    accent: "#d97706", theme: "dark", parties: null, tools: []
   }
 };
 
-/** Org apps in launch order; the demo control is listed separately. */
+/** Org apps in launch order. */
 export const ORG_APP_KEYS: AppKey[] = ["district", "camp", "rescue", "boatcoop", "ngo", "auditor"];
 
 /** Two-letter monogram from the product name, e.g. "RescueOps" → "RO". */

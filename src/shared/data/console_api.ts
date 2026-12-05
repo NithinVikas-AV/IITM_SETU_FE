@@ -9,7 +9,7 @@ const ALERTS_URL = "/rahatnet/v1/alerts";
 // With the backend in open-access mode (CONSOLE_OPEN_ACCESS=true) each app names its desk instead of logging in.
 const DESK_HEADER = "X-Console-Desk";
 const DESK_BY_APP: Record<string, string> = {
-  district: "collector", camp: "collector", demo: "collector", rescue: "commander",
+  district: "collector", camp: "collector", rescue: "commander",
   boatcoop: "coop_secretary", ngo: "ngo_coordinator", auditor: "auditor"
 };
 

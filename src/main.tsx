@@ -7,7 +7,6 @@ import type { AppPageProps } from "./apps/app_props";
 import { AuditorApp } from "./apps/auditor/auditor_app";
 import { BoatcoopApp } from "./apps/boatcoop/boatcoop_app";
 import { CampApp } from "./apps/camp/camp_app";
-import { DemoApp } from "./apps/demo/demo_app";
 import { DistrictApp } from "./apps/district/district_app";
 import { LauncherApp } from "./apps/launcher/launcher_app";
 import { NgoApp } from "./apps/ngo/ngo_app";
@@ -24,8 +23,7 @@ const APP_PAGES: Record<AppKey, ComponentType<AppPageProps>> = {
   rescue: RescueApp,
   boatcoop: BoatcoopApp,
   ngo: NgoApp,
-  auditor: AuditorApp,
-  demo: DemoApp
+  auditor: AuditorApp
 };
 
 /** The department's page inside the shared frame, fed by the live snapshot. */

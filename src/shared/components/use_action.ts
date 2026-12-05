@@ -1,6 +1,6 @@
 /* Runs one console action and tracks its busy and error state for the button that started it.
    Keeps action buttons honest: disabled while sending, error shown inline (FR-81, FR-83).
-   Used by: approval_cards.tsx, switch_control.tsx, scene_bar.tsx, demo app. Depends on: nothing. */
+   Used by: approval_cards.tsx, switch_control.tsx and the org apps. Depends on: nothing. */
 import { useCallback, useState } from "react";
 
 export interface ActionState {
