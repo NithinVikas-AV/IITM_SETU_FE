@@ -33,22 +33,15 @@ export async function fetchSnapshot(): Promise<ConsoleSnapshot> {
   return (await response.json()) as ConsoleSnapshot;
 }
 
-/** Record a named official's approve / reject on one queued approval (FR-83, G10). */
-export function decideApproval(approvalId: string, approvedBy: string, approve: boolean): Promise<unknown> {
-  return postJson(`${CONSOLE_API}/approvals/${encodeURIComponent(approvalId)}/decision`, {
-    approved_by: approvedBy,
-    approve
-  });
+/** Record an approve / reject on one queued approval (FR-83, G10). */
+export function decideApproval(approvalId: string, approve: boolean): Promise<unknown> {
+  return postJson(`${CONSOLE_API}/approvals/${encodeURIComponent(approvalId)}/decision`, { approve });
 }
 
-/** Move one credential to a new state from its kill switch (FR-81). */
+/** Move one ledger credential to a new state from its kill switch; rows without a credential id cannot be switched here (FR-81). */
 export function applyKillSwitch(entry: KillSwitchEntry, state: CredentialState): Promise<KillSwitchEntry> {
-  return postJson(`${CONSOLE_API}/kill-switches`, {
-    subject: entry.subject,
-    credential: entry.credential,
-    level: entry.level,
-    state
-  });
+  if (!entry.credential_id) return Promise.reject(new ActionRefusedError(400, `${entry.subject} cannot be switched from this console`));
+  return postJson(`${CONSOLE_API}/kill-switches`, { credential_id: entry.credential_id, state });
 }
 
 /** Shape of a hazard alert from the district feed (rahatnet/intake/alert_models.py HazardAlert). */

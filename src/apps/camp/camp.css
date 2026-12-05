@@ -1,0 +1,24 @@
+/* Camp Desk's own small additions on top of the shared org kit (theme tokens live in org_kit.css under .app-camp).
+   Footnotes, the arrivals timeline, the register toolbar and the zone signal layout from the Figma screens (W6, NFR-06).
+   Used by: camp_app.tsx. Depends on: org_kit.css tokens. */
+
+.app-camp .cd-flat { margin: -8px 0 0; line-height: 1.5; }
+.app-camp .cd-icon-title { display: flex; align-items: center; gap: 10px; font-size: 20px; }
+.app-camp .cd-icon-title .icon { color: var(--accent); }
+.app-camp .cd-footnote { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.app-camp .cd-footnote .icon { flex: none; margin-top: 1px; }
+
+.app-camp .cd-timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.app-camp .cd-timeline li { display: flex; gap: 14px; font-size: 14px; }
+.app-camp .cd-timeline .mono { flex: none; width: 40px; font-size: 13px; }
+
+.app-camp .cd-signal { display: grid; gap: 6px; justify-items: start; }
+
+.app-camp .cd-toolbar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.app-camp .cd-search { flex: 1; min-width: 220px; max-width: 360px; }
+.app-camp .cd-search .os-input { width: 100%; }
+
+.app-camp .cd-change { color: var(--accent); font-weight: 600; }
+
+.app-camp .cd-where { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 18px 20px; }
+@media (max-width: 760px) { .app-camp .cd-where { grid-template-columns: 1fr; } }

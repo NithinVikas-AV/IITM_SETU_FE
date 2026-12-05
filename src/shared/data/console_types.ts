@@ -61,7 +61,16 @@ export interface TrustTriangle {
   note: string | null;
 }
 
-export interface KillSwitchEntry { subject: string; credential: string; level: KillSwitchLevel; status: CredentialState }
+export interface KillSwitchEntry {
+  subject: string;
+  credential: string;
+  level: KillSwitchLevel;
+  status: CredentialState;
+  /** The ledger credential the switch acts on; null for a row shown but not switchable here. */
+  credential_id?: string | null;
+  issuer_org?: string | null;
+  enabled?: boolean;
+}
 
 export interface FleetView {
   asset_id: string;

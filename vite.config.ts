@@ -6,7 +6,7 @@ import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
 const ROOT = import.meta.dirname;
-const APP_PAGES = ["district", "rescue", "boatcoop", "ngo", "auditor", "demo"];
+const APP_PAGES = ["district", "camp", "rescue", "boatcoop", "ngo", "auditor", "demo"];
 // The RahatNet backend (uvicorn rahatnet.node_server:app); override with BACKEND_URL=http://host:port.
 const BACKEND = process.env.BACKEND_URL ?? "http://localhost:8000";
 // The apps call the API on their own origin; these servers forward it, so the backend needs no CORS.

@@ -6,6 +6,7 @@ import { createRoot } from "react-dom/client";
 import type { AppPageProps } from "./apps/app_props";
 import { AuditorApp } from "./apps/auditor/auditor_app";
 import { BoatcoopApp } from "./apps/boatcoop/boatcoop_app";
+import { CampApp } from "./apps/camp/camp_app";
 import { DemoApp } from "./apps/demo/demo_app";
 import { DistrictApp } from "./apps/district/district_app";
 import { LauncherApp } from "./apps/launcher/launcher_app";
@@ -19,6 +20,7 @@ import { useConsoleSnapshot } from "./shared/data/console_stream";
 
 const APP_PAGES: Record<AppKey, ComponentType<AppPageProps>> = {
   district: DistrictApp,
+  camp: CampApp,
   rescue: RescueApp,
   boatcoop: BoatcoopApp,
   ngo: NgoApp,
@@ -26,8 +28,8 @@ const APP_PAGES: Record<AppKey, ComponentType<AppPageProps>> = {
   demo: DemoApp
 };
 
-/** One department's app: its page inside the shared frame, fed by the live snapshot. */
-function OrgApp({ appKey }: { appKey: AppKey }) {
+/** The department's page inside the shared frame, fed by the live snapshot. */
+function ConnectedApp({ appKey }: { appKey: AppKey }) {
   const state = useConsoleSnapshot();
   const brand = APP_BRANDS[appKey];
   const Page = APP_PAGES[appKey];
@@ -55,5 +57,5 @@ document.title = brand ? `${brand.product} · ${brand.orgName}` : "RahatNet";
 
 const root = document.getElementById("root");
 if (root) {
-  createRoot(root).render(<StrictMode>{appKey ? <OrgApp appKey={appKey} /> : <LauncherApp />}</StrictMode>);
+  createRoot(root).render(<StrictMode>{appKey ? <ConnectedApp appKey={appKey} /> : <LauncherApp />}</StrictMode>);
 }

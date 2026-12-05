@@ -67,7 +67,7 @@ function StageControls() {
         <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />
         Show the scene bar in every app
       </label>
-      <button className="btn primary" onClick={() => ORG_APP_KEYS.forEach(openApp)}>Open all five apps</button>
+      <button className="btn primary" onClick={() => ORG_APP_KEYS.forEach(openApp)}>Open every app</button>
     </div>
   );
 }
