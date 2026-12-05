@@ -15,7 +15,7 @@ const DESK_BY_APP: Record<string, string> = {
 
 /** Request headers carrying this app's desk. */
 function deskHeaders(extra: Record<string, string>): Record<string, string> {
-  return { ...extra, [DESK_HEADER]: DESK_BY_APP[document.body.dataset.app ?? ""] ?? "collector" };
+  return { ...extra, [DESK_HEADER]: DESK_BY_APP[typeof document === "undefined" ? "" : (document.body.dataset.app ?? "")] ?? "collector" };
 }
 
 /** Error raised when the backend refuses an action; carries the status and body for display. */
@@ -27,7 +27,7 @@ export class ActionRefusedError extends Error {
 }
 
 /** POST a JSON body and return the parsed reply; throws ActionRefusedError on a non-2xx answer. */
-async function postJson<T>(url: string, body: unknown): Promise<T> {
+export async function postJson<T>(url: string, body: unknown): Promise<T> {
   const response = await fetch(url, {
     method: "POST",
     headers: deskHeaders({ "content-type": "application/json", accept: "application/json" }),
@@ -35,6 +35,25 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
   });
   if (!response.ok) throw new ActionRefusedError(response.status, await response.text());
   return (await response.json()) as T;
+}
+
+/** GET a JSON document; throws ActionRefusedError on a non-2xx answer. */
+export async function getJson<T>(url: string): Promise<T> {
+  const response = await fetch(url, { headers: deskHeaders({ accept: "application/json" }) });
+  if (!response.ok) throw new ActionRefusedError(response.status, await response.text());
+  return (await response.json()) as T;
+}
+
+/** The backend's own reason for a refusal ({"detail": {"message"}}), else the raw text. */
+export function refusalMessage(error: unknown): string {
+  if (!(error instanceof ActionRefusedError)) return error instanceof Error ? error.message : String(error);
+  try {
+    const detail = (JSON.parse(error.body) as { detail?: { message?: string; code?: string } | string }).detail;
+    if (typeof detail === "string") return detail;
+    return detail?.message ?? detail?.code ?? error.message;
+  } catch {
+    return error.message;
+  }
 }
 
 /** Read the current snapshot once; throws when the backend is unreachable. */

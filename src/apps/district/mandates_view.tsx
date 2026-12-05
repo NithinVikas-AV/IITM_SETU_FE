@@ -53,10 +53,10 @@ export function MandatesView() {
         <label className="muted small mnd-toggle"><input type="checkbox" checked={showReplaced} onChange={(event) => setShowReplaced(event.target.checked)} /> Show replaced mandates</label>
       </div>
       <div className="mnd-pane">
-        {mode === "issue" && <MandateEditor key="issue" mode="issue" base={blankPartner()} onCancel={() => setMode("view")} onSign={async (terms, signer) => open((await issueMandate(terms, signer)).credential_id)} />}
+        {mode === "issue" && <MandateEditor key="issue" mode="issue" base={blankPartner()} onCancel={() => setMode("view")} onSign={async (terms) => open((await issueMandate(terms)).credential_id)} />}
         {mode === "amend" && selected && (
           <MandateEditor key={selected.credential_id} mode="amend" base={selected.terms} onCancel={() => setMode("view")}
-            onSign={async (terms, signer, note) => open((await amendMandate(selected.credential_id, terms, signer, note)).credential_id)} />
+            onSign={async (terms, _signer, note) => open((await amendMandate(selected.credential_id, terms, note)).credential_id)} />
         )}
         {mode === "view" && selected && (<><MandateDetail record={selected} onOpen={open} /><DetailActions record={selected} onAmend={() => setMode("amend")} /></>)}
         {mode === "view" && !selected && <p className="all-clear muted">No mandates yet. Approved incident mandates and accredited partners will appear here.</p>}

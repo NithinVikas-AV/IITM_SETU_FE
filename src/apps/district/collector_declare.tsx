@@ -1,5 +1,5 @@
 /* Collector "Incidents": declare an incident and grant an incident command mandate, with a plain preview of what the agent can do.
-   Rules are checked as the Collector types; signing issues the mandate through the mandate store (MOCK until POST /mandates) (BR-03, BR-04, BR-10).
+   Rules are checked as the Collector types; signing declares the incident and issues its mandate through POST /console/mandates (BR-03, BR-04, BR-10).
    Used by: district_app.tsx. Depends on: form_kit.tsx, ui_kit.tsx, mandate_store.ts, mandate_rules.ts, flood_story.ts. */
 import { useState } from "react";
 import { CheckList, Field, Select, TextInput } from "../../shared/components/form_kit";
@@ -10,7 +10,6 @@ import { hoursFromNow, ISSUED_BY_ROLE } from "../../shared/data/mandate_mock_dat
 import { incidentProblems } from "../../shared/data/mandate_rules";
 import { issueMandate } from "../../shared/data/mandate_store";
 import type { IncidentCommandTerms } from "../../shared/data/mandate_types";
-import { DEFAULT_SIGNER } from "./mandate_editor";
 
 type Hazard = "Flood" | "Landslide" | "Cyclone";
 type Zone = "Zone-4" | "Zone-7" | "Zone-9";
@@ -79,7 +78,7 @@ export function CollectorDeclare({ onDone }: { onDone: () => void }) {
   const set = (patch: Partial<Form>) => setForm((current) => ({ ...current, ...patch }));
   const rules = ruleResults(form);
   const problems = [...incidentProblems(toTerms(form)), ...rules.filter(([, ok]) => !ok).map(([rule]) => rule)];
-  const sign = async () => setIssued((await issueMandate(toTerms(form), DEFAULT_SIGNER)).credential_id);
+  const sign = async () => setIssued((await issueMandate(toTerms(form))).credential_id);
   return (
     <Columns side={420}>
       <Card title="Declare an incident and grant a mandate">

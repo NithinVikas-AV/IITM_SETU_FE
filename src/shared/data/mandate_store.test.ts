@@ -1,13 +1,11 @@
-/* Tests for the mandate rules and the mandate book: what is refused, the change list, and amend = replace + revoke.
-   Guards the behaviour the backend must keep when the store is swapped for real routes (FR-11, FR-81, spec §11).
-   Run by: vitest. Depends on: mandate_rules.ts, mandate_store.ts, mandate_mock_data.ts. */
-import { beforeEach, describe, expect, it } from "vitest";
-import { ISSUED_BY_ROLE, T2_SCHEMA, T3_SCHEMA, hoursFromNow } from "./mandate_mock_data";
+/* Tests for the mandate rules and the mandate store: what is refused locally, the change list, and what is sent to the backend.
+   The store holds no mandates itself: every action is a backend call and the book is re-read after it (FR-11, FR-81, spec §11).
+   Run by: vitest. Depends on: mandate_rules.ts, mandate_store.ts, mandate_mock_data.ts, console_api.ts. */
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { ISSUED_BY_ROLE, hoursFromNow } from "./mandate_mock_data";
 import { incidentProblems, termChanges } from "./mandate_rules";
-import { amendMandate, decideDraft, issueMandate, readMandateBook, resetMandateBook, setMandatePaused } from "./mandate_store";
-import type { IncidentCommandTerms, MandateRecord, PartnerAccreditationTerms } from "./mandate_types";
-
-const SIGNER = "DA-COLLECTOR-01";
+import { amendMandate, decideDraft, issueMandate, readMandateBook, refreshMandateBook, resetMandateBook, setMandatePaused } from "./mandate_store";
+import type { IncidentCommandTerms, PartnerAccreditationTerms } from "./mandate_types";
 
 /** Flood-profile T2 terms for the tests. */
 function floodTerms(): IncidentCommandTerms {
@@ -27,9 +25,16 @@ function partnerTerms(): PartnerAccreditationTerms {
   };
 }
 
-/** One mandate from the book by credential id. */
-function mandate(id: string): MandateRecord | undefined {
-  return readMandateBook().mandates.find((record) => record.credential_id === id);
+interface Sent { url: string; method: string; body: unknown }
+
+/** Replace fetch with a fake backend: records every call, answers `reply` (or a refusal body) for each. */
+function fakeBackend(reply: unknown, status = 200): Sent[] {
+  const sent: Sent[] = [];
+  vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
+    sent.push({ url, method: init?.method ?? "GET", body: init?.body ? JSON.parse(String(init.body)) : undefined });
+    return new Response(JSON.stringify(reply), { status });
+  }));
+  return sent;
 }
 
 describe("mandate rules", () => {
@@ -48,45 +53,68 @@ describe("mandate rules", () => {
   });
 });
 
-describe("mandate book", () => {
+describe("mandate store", () => {
   beforeEach(() => resetMandateBook());
+  afterEach(() => vi.unstubAllGlobals());
 
-  it("starts empty", () => {
+  it("starts empty and reads the book from the backend", async () => {
     expect(readMandateBook()).toEqual({ mandates: [], drafts: [] });
+    const sent = fakeBackend({ mandates: [], drafts: [{ approval_id: "apr-1", incident_id: "INC-FLOOD-Z4", drafted_by: "AG-CMD", terms: floodTerms(), decided: null }] });
+    await refreshMandateBook();
+    expect(sent[0]).toMatchObject({ url: "/rahatnet/v1/console/mandates", method: "GET" });
+    expect(readMandateBook().drafts).toHaveLength(1);
   });
 
-  it("amending issues a replacement and revokes the old mandate", async () => {
-    const first = await issueMandate(partnerTerms(), SIGNER);
-    const next = await amendMandate(first.credential_id, { ...partnerTerms(), hazards: ["flood"] }, SIGNER, "Cyclone season over");
-    expect(mandate(first.credential_id)?.status).toBe("revoked");
-    expect(mandate(first.credential_id)?.superseded_by).toBe(next.credential_id);
-    expect(next.supersedes).toBe(first.credential_id);
-    expect(next.change_note).toBe("Cyclone season over");
-    expect(next.schema_id).toBe(T3_SCHEMA);
+  it("approving a draft sends the edited terms to the decision route", async () => {
+    const sent = fakeBackend({});
+    await decideDraft("apr-1", true, { ...floodTerms(), max_spend_inr: 500_000 });
+    expect(sent[0]).toMatchObject({ url: "/rahatnet/v1/console/approvals/apr-1/decision", method: "POST" });
+    expect(sent[0]?.body).toMatchObject({ approve: true, terms: { max_spend_inr: 500_000 } });
   });
 
-  it("refuses to amend a mandate that was already replaced", async () => {
-    const first = await issueMandate(partnerTerms(), SIGNER);
-    await amendMandate(first.credential_id, partnerTerms(), SIGNER, "first change");
-    await expect(amendMandate(first.credential_id, partnerTerms(), SIGNER, "again")).rejects.toThrow(/already been replaced/);
+  it("rejecting a draft sends no terms", async () => {
+    const sent = fakeBackend({});
+    await decideDraft("apr-1", false, floodTerms());
+    expect(sent[0]?.body).toEqual({ approve: false });
   });
 
-  it("refuses terms the schema would refuse", async () => {
-    await expect(issueMandate({ ...partnerTerms(), resource_categories: [] }, SIGNER)).rejects.toThrow(/at least one resource/);
+  it("amending posts the new terms and note to the amend route and returns the new record", async () => {
+    const sent = fakeBackend({ credential_id: "cred-2", supersedes: "cred-1" });
+    const next = await amendMandate("cred-1", partnerTerms(), "Cyclone season over");
+    expect(sent[0]).toMatchObject({ url: "/rahatnet/v1/console/mandates/cred-1/amend", method: "POST" });
+    expect(sent[0]?.body).toMatchObject({ note: "Cyclone season over" });
+    expect(next.credential_id).toBe("cred-2");
   });
 
-  it("approving a draft with edited terms issues a T2 with those terms", async () => {
-    await decideDraft("apr-1", true, SIGNER, { ...floodTerms(), max_spend_inr: 2_500_000 });
-    const issued = readMandateBook().mandates[0];
-    expect(issued?.schema_id).toBe(T2_SCHEMA);
-    expect(issued?.kind === "T2" && issued.terms.max_spend_inr).toBe(2_500_000);
+});
+
+describe("mandate store: issuing, pausing and refusals", () => {
+  beforeEach(() => resetMandateBook());
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("pausing and reinstating go through the kill-switch route", async () => {
+    const sent = fakeBackend({});
+    await setMandatePaused("cred-1", true);
+    await setMandatePaused("cred-1", false);
+    expect(sent.filter((call) => call.method === "POST").map((call) => call.body)).toEqual([
+      { credential_id: "cred-1", state: "paused" }, { credential_id: "cred-1", state: "active" }
+    ]);
   });
 
-  it("pausing and reinstating flips the status", async () => {
-    const first = await issueMandate(partnerTerms(), SIGNER);
-    await setMandatePaused(first.credential_id, true);
-    expect(mandate(first.credential_id)?.status).toBe("paused");
-    await setMandatePaused(first.credential_id, false);
-    expect(mandate(first.credential_id)?.status).toBe("active");
+  it("issuing posts the terms to the mandates route", async () => {
+    const sent = fakeBackend({ credential_id: "cred-9" });
+    await issueMandate(partnerTerms());
+    expect(sent[0]).toMatchObject({ url: "/rahatnet/v1/console/mandates", method: "POST" });
+  });
+
+  it("refuses terms the schema would refuse without calling the backend", async () => {
+    const sent = fakeBackend({});
+    await expect(issueMandate({ ...partnerTerms(), resource_categories: [] })).rejects.toThrow(/at least one resource/);
+    expect(sent).toHaveLength(0);
+  });
+
+  it("shows the backend's own reason when it refuses", async () => {
+    fakeBackend({ detail: { code: "DRAFT_REJECTED", message: "area must equal the alerted zone" } }, 422);
+    await expect(decideDraft("apr-1", true, floodTerms())).rejects.toThrow("area must equal the alerted zone");
   });
 });

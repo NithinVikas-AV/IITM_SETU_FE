@@ -9,7 +9,7 @@ import { termRows } from "../../shared/data/mandate_rules";
 import { decideDraft, useMandateBook } from "../../shared/data/mandate_store";
 import type { IncidentCommandTerms, MandateDraft } from "../../shared/data/mandate_types";
 import { humanizeSummary, incidentLabel } from "../../shared/data/plain_language";
-import { DEFAULT_SIGNER, MandateEditor } from "./mandate_editor";
+import { MandateEditor } from "./mandate_editor";
 
 /** Approve / reject for an approval with no draft terms yet (live backend); offline the buttons explain why they are off. */
 function LiveDecisionButtons({ approvalId, kind, live }: { approvalId: string; kind: ApprovalKind | undefined; live: boolean }) {
@@ -42,9 +42,9 @@ function DraftButtons({ draft, onReview }: { draft: MandateDraft; onReview: () =
   return (
     <div className="decision-buttons">
       <div className="row">
-        <button className="btn danger large" disabled={busy} onClick={() => void run(() => decideDraft(draft.approval_id, false, DEFAULT_SIGNER, draft.terms))}>✕ Reject</button>
+        <button className="btn danger large" disabled={busy} onClick={() => void run(() => decideDraft(draft.approval_id, false, draft.terms))}>✕ Reject</button>
         <button className="btn large" disabled={busy} onClick={onReview}>✎ Review and edit</button>
-        <button className="btn approve large" disabled={busy} onClick={() => void run(() => decideDraft(draft.approval_id, true, DEFAULT_SIGNER, draft.terms))}>✓ Approve as drafted</button>
+        <button className="btn approve large" disabled={busy} onClick={() => void run(() => decideDraft(draft.approval_id, true, draft.terms))}>✓ Approve as drafted</button>
       </div>
       {error && <span className="error-text">{error}</span>}
     </div>
@@ -60,7 +60,7 @@ function ApprovalCard({ entry, draft, live }: { entry: ApprovalEntry; draft: Man
       <article className="approval-card editing">
         <div className="approval-body"><span className="approval-kind">Set the incident mandate</span><h3>{incidentLabel(entry.incident_id)}</h3></div>
         <MandateEditor mode="draft" base={draft.terms} onCancel={() => setEditing(false)}
-          onSign={(terms, signer) => decideDraft(draft.approval_id, true, signer, terms as IncidentCommandTerms)} />
+          onSign={(terms) => decideDraft(draft.approval_id, true, terms as IncidentCommandTerms)} />
       </article>
     );
   }
